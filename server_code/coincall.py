@@ -1,0 +1,77 @@
+import pandas as pd
+import numpy as np
+import json
+import datetime
+
+from coincall import User, Public, Futures, Options, Referral
+
+api_key = 'mOBoxW/zSFxWYVCOydmmmRCyXubmcVDTEnDQ/UqYP2M='
+api_secret_key = 'NihmD8lA8RnEzcMfI/mwZDxhzIS/r/GSC7b849akk5I='
+
+
+def iso_to_unix(iso_time):
+    dt = datetime.datetime.fromisoformat(iso_time)
+    unix_time = int(dt.timestamp())
+    return unix_time
+
+# Function to convert Unix time (in milliseconds) to ISO 8601 format
+def unix_to_iso(unix_time_ms):
+    # Convert milliseconds to seconds
+    unix_time_s = unix_time_ms #/ 1000
+    # Convert to datetime object
+    dt = datetime.datetime.utcfromtimestamp(unix_time_s)
+    # Convert to ISO 8601 format
+    return dt.isoformat()
+
+## Load Modules
+publicApi = Public.PublicAPI()
+userApi = User.UserAPI(api_key, api_secret_key)
+optionApi = Options.OptionsAPI(api_key, api_secret_key)
+#print(userApi.get_user_info())
+
+## Get Option Chain
+def get_option_chain(symbol = "BTCUSD", expiration = "2024-03-12T09:00:00"):
+    expiration_unix = iso_to_unix(expiration) * 1000
+    order_chain = optionApi.get_options_by_endtime(index = symbol, endTime = expiration_unix)
+    df_order_chain = pd.json_normalize(order_chain['data'])
+    #display(df_order_chain.columns)
+    #display('Order Chain: ', df_order_chain)
+    return df_order_chain
+
+def get_option_chain_instrument(symbol = "BTCUSD", expiration = "2024-03-12T09:00:00", instrument = 'call'):
+    instrument = instrument.lower()
+    df_opt_chain = get_option_chain(symbol, expiration)
+    substring = 11 if instrument == 'call' else 10 # identify length of substring to be deleted for call and put
+    #display(df_opt_chain.head())
+    df_oc_call = df_opt_chain[['strike',instrument+'Option.symbol', instrument+'Option.lastPrice',instrument+'Option.ask', instrument+'Option.askIv', instrument+'Option.askSize', instrument+'Option.bid', instrument+'Option.bidIv', instrument+'Option.bidSize', instrument+'Option.markPrice', instrument+'Option.volume', instrument+'Option.openInterest', instrument+'Option.delta',instrument+'Option.underlyingPrice',instrument+'Option.userPosition']]
+    df_oc_call.columns = [col[substring:] if col.startswith(instrument+'Option.') else col for col in df_oc_call.columns] # remove call prefix in column names
+    return df_oc_call
+    
+## Get Order Book
+def get_order_book(symbol = 'BTCUSD-12MAR24-73000-P'):
+    order_book = optionApi.get_depth(symbol = symbol)
+    df_order_book = pd.json_normalize(order_book['data'])
+    #display(df_order_chain.columns)
+    #display('Order Chain: ', df_order_chain)
+    return df_order_book
+
+
+## Get Option Instruments
+def get_option_instruments(symbol = "BTCUSD", expiration = "2024-03-22T09:00:00", instrument = 'call'):
+    symbol = symbol[:-3] # remove last 3 letters USD
+    expiration_unix = iso_to_unix(expiration) * 1000
+    instruments = optionApi.get_instruments(base = symbol)
+    instrument_type = 'C' if instrument.lower() == 'call' else 'P'
+    
+    df_instruments = pd.json_normalize(instruments['data'])
+    expiration_selected = (df_instruments['expirationTimestamp'] == expiration_unix) # filter selected date
+    type_selected = (df_instruments['symbolName'].str[-1:] == instrument_type) # filter selected instrument type
+    df_instruments = df_instruments.loc[expiration_selected & type_selected]
+    #display('Instruments: ', df_instruments)
+    return df_instruments
+
+## Create emptry df
+def create_df():
+    col_names =  ['strike', 'symbol', 'lastPrice', 'ask', 'askIv', 'askSize', 'bid', 'bidIv', 'bidSize', 'markPrice', 'volume', 'openInterest', 'delta', 'underlyingPrice', 'userPosition'] 
+    df  = pd.DataFrame(columns = col_names)
+    return df
