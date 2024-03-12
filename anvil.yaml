@@ -1,0 +1,95 @@
+correct_dependency_ids: {}
+scheduled_tasks: []
+dependencies: []
+services:
+- source: /runtime/services/tables.yml
+  client_config: {}
+  server_config: {}
+startup: {type: form, module: Homepage}
+package_name: Matrix_Bot
+allow_embedding: false
+name: Clone of Option Trading Cloud
+runtime_options:
+  version: 2
+  client_version: '3'
+  server_version: python3-full
+  server_spec: {base: python310-datascience}
+metadata: {title: Option Trading Cloud, logo_img: 'asset:better call saul.jpg'}
+startup_form: null
+db_schema:
+  user_invests:
+    title: user_invests
+    client: search
+    server: full
+    columns:
+    - name: user
+      admin_ui: {width: 200}
+      type: string
+    - name: invest_long
+      admin_ui: {width: 200}
+      type: number
+    - name: invest_short
+      admin_ui: {width: 200}
+      type: number
+  trade_execution_open:
+    title: trade_execution_open
+    client: none
+    server: full
+    columns:
+    - name: user
+      admin_ui: {width: 150.01136400000001}
+      type: string
+    - name: asset
+      admin_ui: {width: 128.01136400000001}
+      type: string
+    - name: price
+      admin_ui: {width: 159.01136400000001}
+      type: number
+    - name: target_pos
+      admin_ui: {width: 160.02272}
+      type: number
+    - name: current_pos
+      admin_ui: {width: 154.02272}
+      type: number
+    - name: trade_direction
+      admin_ui: {width: 175.01136400000001}
+      type: string
+    - name: market_order
+      admin_ui: {width: 151.02272}
+      type: bool
+    - name: trail_stop
+      admin_ui: {width: 177.02272}
+      type: number
+  trade_execution:
+    title: trade_execution
+    client: none
+    server: full
+    columns:
+    - name: user
+      admin_ui: {width: 200}
+      type: string
+    - name: asset
+      admin_ui: {width: 135.77778}
+      type: string
+    - name: price
+      admin_ui: {width: 139.77778}
+      type: number
+    - name: target_pos
+      admin_ui: {width: 156.77778}
+      type: number
+    - name: current_pos
+      admin_ui: {width: 166.77778}
+      type: number
+    - name: trade_direction
+      admin_ui: {width: 170.77778}
+      type: string
+    - name: market_order
+      admin_ui: {width: 200}
+      type: bool
+    - name: trail_stop
+      admin_ui: {width: 200}
+      type: number
+    - name: subaccount
+      admin_ui: {width: 200}
+      type: string
+uplink_visible: true

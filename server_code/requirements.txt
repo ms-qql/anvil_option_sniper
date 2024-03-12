@@ -1,0 +1,6 @@
+psycopg2==2.9.5
+tabulate==0.9.0
+location==0.0.7
+websockets==11.0.3
+nest-asyncio==1.5.7
+asyncio==3.4.3
