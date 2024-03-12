@@ -8,13 +8,13 @@ services:
 startup: {type: form, module: Homepage}
 package_name: Matrix_Bot
 allow_embedding: false
-name: Clone of Option Trading Cloud
+name: Option Sniper Cloud
 runtime_options:
   version: 2
   client_version: '3'
   server_version: python3-full
   server_spec: {base: python310-datascience}
-metadata: {title: Option Trading Cloud, logo_img: 'asset:better call saul.jpg'}
+metadata: {title: Option Sniper Cloud, logo_img: 'asset:better call saul.jpg'}
 startup_form: null
 db_schema:
   user_invests:
