@@ -14,7 +14,7 @@ import json
 month_list = ['1','2','3','4','5','6','7','8','9','10','11','12']
 day_list = ['1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20','21','22','23','24','25','26','27','28','29','30','31']
 year_list = ['2021','2022','2023','2024']
-asset_list = ['BTC','ETH']
+asset_list = ['BTC','ETH','SOL','DOGE', 'XRP','KAS','LTC','MATIC','LINK','TRX','BCH','FIL']
 user_list = [(user['user']) for user in app_tables.user_invests.search()]
 multi_user_list = ['all_users','all_users_except_user1']
 enhanced_user_list = multi_user_list + user_list
@@ -24,7 +24,7 @@ strategy_list_1l = ['Long_Call','Short_Call','Long_Put','Short_Put']
 strategy_list_2l = ['Bull_Call_Spread','Bull_Put_Spread','Long_Risk_Reversal','Long_Straddle','Long_Strangle','Short_Straddle','Short_Strangle','Short_Risk_Reversal','Bear_Call_Spread','Bear_Put_Spread','Call_Ratio_Spread','Put_Ratio_Spread','Call_Ratio_Backspread','Put_Ratio_Backspread','Long_Calendar_Ratio','Short_Calendar_Ratio','Calendar_Call_Spread','Calendar_Put_Spread']
 strategy_list_3l = ['Long_Call_Ladder','Long_Put_Ladder','Short_Call_Ladder','Short_Put_Ladder', 'Long_Call_Butterfly','Long_Put_Butterfly','Short_Call_Butterfly','Short_Put_Butterfly' ]
 strategy_list_4l = ['Long_Call_Condor','Long_Put_Condor','Short_Call_Condor','Short_Put_Condor']
-expiration_list = ['15MAR24','22MAR24','29MAR24','26APR24'] #,'15SEP23','22SEP23','29SEP23','6OCT23','13OCT23','20OCT23','27OCT23','3NOV23','10NOV23','17NOV23','24NOV23','1DEC23','8DEC23','15DEC23','22DEC23','29DEC23','29MAR24','28JUN24']
+expiration_list = ['15MAR24','15MAR24','22MAR24','29MAR24','26APR24'] #,'15SEP23','22SEP23','29SEP23','6OCT23','13OCT23','20OCT23','27OCT23','3NOV23','10NOV23','17NOV23','24NOV23','1DEC23','8DEC23','15DEC23','22DEC23','29DEC23','29MAR24','28JUN24']
 direction_list = ['Long','Short']
 type_list = ['C','P']
 

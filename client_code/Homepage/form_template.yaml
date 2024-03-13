@@ -84,7 +84,7 @@ components:
         layout_properties: {grid_position: 'QOBNOL,FJXSNM', full_width_row: true}
     - type: ColumnPanel
       properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
-        wrap_on: mobile, col_spacing: small, spacing_above: small, col_widths: '{"UENAPN":4,"KCWDYG":4,"JTPHRI":5,"MPBKMZ":3,"YITIDA":4,"XAPSCV":3,"SZPHKP":5,"OUQPYF":3,"MVGIZP":4,"SAZLUH":6,"ATDHSQ":4,"ZPJECB":4,"GSGNKE":4,"UKUXOB":4,"JSCPAV":3,"MUNFHP":3}',
+        wrap_on: mobile, col_spacing: small, spacing_above: small, col_widths: '{"KCWDYG":4,"JTPHRI":5,"MPBKMZ":3,"YITIDA":4,"XAPSCV":3,"SZPHKP":5,"OUQPYF":3,"MVGIZP":4,"ATDHSQ":4,"ZPJECB":4,"GSGNKE":4,"UKUXOB":4,"JSCPAV":3,"MUNFHP":3}',
         spacing_below: small, background: ''}
       name: column_panel_4
       layout_properties: {grid_position: 'VQLMBM,LHYKDB', full_width_row: true}
@@ -96,18 +96,6 @@ components:
           underline: false, icon: ''}
         name: label_11
         layout_properties: {grid_position: 'MHVNMS,RSJTJK', full_width_row: false}
-      - type: Label
-        properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-          visible: true, text: 'Expiration:', font_size: null, font: '', spacing_above: small,
-          icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-          underline: false, icon: ''}
-        name: label_12
-        layout_properties: {grid_position: 'UFGIPH,UENAPN'}
-      - type: DropDown
-        properties: {}
-        name: expiration_date_drop_down_leg_1
-        layout_properties: {grid_position: 'UFGIPH,SAZLUH'}
-        event_bindings: {change: expiration_date_drop_down_leg_1_change}
       - type: Label
         properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
           visible: true, text: 'Strike:', font_size: null, font: '', spacing_above: small,
@@ -344,6 +332,18 @@ components:
         include_placeholder: false
       name: user_drop_down
       layout_properties: {grid_position: 'CQKPCB,UBCMPF'}
+    - type: Label
+      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+        visible: true, text: Expiration, font_size: null, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
+        underline: false, icon: ''}
+      name: label_12
+      layout_properties: {grid_position: 'POLMIP,KSQYZD'}
+    - type: DropDown
+      properties: {}
+      name: expiration_date_drop_down_leg_1
+      layout_properties: {grid_position: 'POLMIP,JSQXCM'}
+      event_bindings: {change: expiration_date_drop_down_leg_1_change}
     - type: Label
       properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
         visible: true, text: Asset, font_size: null, font: '', spacing_above: small,
