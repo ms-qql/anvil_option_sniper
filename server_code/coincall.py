@@ -38,17 +38,17 @@ def get_option_chain(symbol = "BTCUSD", expiration = "2024-03-12T09:00:00"):
     #display('Order Chain: ', df_order_chain)
     return df_order_chain
 
-def get_option_chain_instrument(symbol = "BTCUSD", expiration = "2024-03-12T09:00:00", instrument = 'call'):
+def get_option_chain_instrument(symbol = "BTCUSD", expiration = "2024-03-29T09:00:00", instrument = 'call'):
     instrument = instrument.lower()
     df_opt_chain = get_option_chain(symbol, expiration)
     substring = 11 if instrument == 'call' else 10 # identify length of substring to be deleted for call and put
-    #display(df_opt_chain.head())
+    print(df_opt_chain.head())
     df_oc_call = df_opt_chain[['strike',instrument+'Option.symbol', instrument+'Option.lastPrice',instrument+'Option.ask', instrument+'Option.askIv', instrument+'Option.askSize', instrument+'Option.bid', instrument+'Option.bidIv', instrument+'Option.bidSize', instrument+'Option.markPrice', instrument+'Option.volume', instrument+'Option.openInterest', instrument+'Option.delta',instrument+'Option.underlyingPrice',instrument+'Option.userPosition']]
     df_oc_call.columns = [col[substring:] if col.startswith(instrument+'Option.') else col for col in df_oc_call.columns] # remove call prefix in column names
     return df_oc_call
     
 ## Get Order Book
-def get_order_book(symbol = 'BTCUSD-12MAR24-73000-P'):
+def get_order_book(symbol = 'BTCUSD-29MAR24-73000-P'):
     order_book = optionApi.get_depth(symbol = symbol)
     df_order_book = pd.json_normalize(order_book['data'])
     #display(df_order_chain.columns)

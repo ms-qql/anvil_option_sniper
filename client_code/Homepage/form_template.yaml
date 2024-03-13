@@ -30,7 +30,7 @@ components:
     components:
     - type: ColumnPanel
       properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
-        wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{"TLGKYF":6,"IPLBJK":6,"VVSWZB":6,"NSGZGC":19,"IGXQJT":13,"OXIRBY":10,"HZKXYA":6,"FJXSNM":6}',
+        wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{"TLGKYF":6,"VVSWZB":6,"NSGZGC":19,"IGXQJT":13,"OXIRBY":10,"HZKXYA":6,"FJXSNM":6}',
         spacing_below: small, background: ''}
       name: column_panel_5
       layout_properties: {grid_position: 'RLKYII,KTGNWV', full_width_row: false}
@@ -42,18 +42,6 @@ components:
           underline: false, icon: ''}
         name: label_6
         layout_properties: {grid_position: 'RENXKM,GYITNV', full_width_row: false}
-      - type: Label
-        properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-          visible: true, text: 'Legs:', font_size: null, font: '', spacing_above: small,
-          icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-          underline: false, icon: ''}
-        name: label_21
-        layout_properties: {grid_position: 'QOBNOL,TLGKYF', full_width_row: true}
-      - type: DropDown
-        properties: {}
-        name: nb_legs_drop_down
-        layout_properties: {grid_position: 'QOBNOL,IPLBJK', full_width_row: true}
-        event_bindings: {change: nb_legs_drop_down_change}
       - type: Label
         properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
           visible: true, text: 'Strategy:', font_size: null, font: '', spacing_above: small,
@@ -484,7 +472,7 @@ components:
       event_bindings: {click: get_positions_button_click}
     - type: Button
       properties: {role: primary-color, align: full, tooltip: '', border: '', enabled: true,
-        foreground: '', visible: true, text: Load OB Data, font_size: null, font: '',
+        foreground: '', visible: true, text: Update Graphs, font_size: null, font: '',
         spacing_above: small, icon_align: left, spacing_below: small, italic: false,
         background: '', bold: false, underline: false, icon: ''}
       name: update_graphs_button

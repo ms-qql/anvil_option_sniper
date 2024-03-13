@@ -36,8 +36,7 @@ class Homepage(HomepageTemplate):
    
     self.asset_drop_down.items = asset_list 
     self.user_drop_down.items = enhanced_user_list       
-    self.order_type_drop_down.items = order_type_list
-    self.nb_legs_drop_down.items = nb_legs_list     
+    self.order_type_drop_down.items = order_type_list  
     self.strategy_drop_down.items = strategy_list_1l
     
     self.expiration_date_drop_down_leg_1.items = expiration_list
@@ -89,14 +88,6 @@ class Homepage(HomepageTemplate):
     print('Users: ', user_selection_list)
     return user_selection_list 
   
-  def get_legs(self):
-    # Initial values for drop-down menu
-    legs_selected = '1' 
-    # Update values in case new field in drop-down is selected
-    if self.nb_legs_drop_down.selected_value:
-      legs_selected = self.nb_legs_drop_down.selected_value
-    return legs_selected
-  
   def get_strategy(self):
     # Initial values for drop-down menu
     strategy_selected = 'Long_Call' 
@@ -111,6 +102,7 @@ class Homepage(HomepageTemplate):
     # Update values in case new field in drop-down is selected
     if self.asset_drop_down.selected_value:
       asset_selected = self.asset_drop_down.selected_value
+    asset_selected = asset_selected + 'USD'
     return asset_selected 
 
   def get_order_type(self):
@@ -161,7 +153,7 @@ class Homepage(HomepageTemplate):
     asset_selected = self.get_asset()    
     user_selected = self.get_user()
     order_type_selected = self.get_order_type()   
-    legs_selected = self.get_legs()
+    legs_selected = '1'
     strategy_selected = self.get_strategy()
     
     expiration_leg1 = self.get_expiration_date_leg1()
@@ -186,33 +178,23 @@ class Homepage(HomepageTemplate):
       
     # Read input
     asset_selected = self.get_asset()      
-    order_type_selected = self.get_order_type()   
-    legs_selected = self.get_legs()
-    strategy_selected = self.get_strategy()
-    expiration_leg1 = self.get_expiration_date_leg1()
-    type_leg1 = self.get_type_leg1()
-    direction_leg1 = self.get_direction_leg1()  
-    anvil.server.call('query_option_prices', asset_selected, expiration_list, 'C')  # Load Call data
-    anvil.server.call('query_option_prices', asset_selected, expiration_list, 'P')  # Load Call data  
+    #legs_selected = '1'
+    expiration_leg1 = '2024-03-29' #self.get_expiration_date_leg1()
+    type_leg1 = 'call' #self.get_type_leg1()
+    # Update Structure Graph
+    self.backtest_plot.visible = True #price_chart_checked    
+    fig_json = anvil.server.call('update_structure_chart', asset_selected, expiration_leg1, type_leg1)  # Plot structure curve
+    self.backtest_plot.figure = json.loads(fig_json) #get data from server 
     
-    self.repeating_panel_call_ob_table.items = anvil.server.call('select_option_values', asset_selected, expiration_leg1, 'C')  # Load Call data  
-    self.repeating_panel_call_ob_table.items = anvil.server.call('select_option_values', asset_selected, expiration_leg1, 'P')  # Load Put data      
-
-    '''
-    # Read Check Boxes
-    price_chart_checked = self.price_chart_check_box.checked    
-    score_chart_checked = self.score_chart_check_box.checked  
+       # Read Check Boxes
+    #price_chart_checked = self.price_chart_check_box.checked     
     
-    # Update Price Graph
-    self.price_plot.visible = price_chart_checked
-    if price_chart_checked:
+    """if price_chart_checked:
       fig_json = anvil.server.call('update_price_chart',start_date_selected, asset_selected)
       self.price_plot.figure = json.loads(fig_json) #get data from server    
     # Update Score Summary Graph
-    self.score_plot.visible = score_chart_checked
-    if score_chart_checked:
-      fig_json = anvil.server.call('update_score_chart',start_date_selected, end_date_selected, asset_selected, score_details_checked)
-      self.score_plot.figure = json.loads(fig_json) #get data from server  '''
+    self.score_plot.visible = score_chart_checked """
+
 
   def strategy_drop_down_change(self, **event_args):
     """This method is called when an item is selected"""
