@@ -250,12 +250,18 @@ class Homepage(HomepageTemplate):
   def get_positions_button_click(self, **event_args):
     """This method is called when the button is clicked"""
     self.rt_positions.visible = True
+
     # Read input
-    user_selected = self.get_user()
-    asset_selected = self.get_asset() 
-    #self.rt_positions.content = anvil.server.call('get_positions', asset_selected, user_selected)  # Load position data      
-    anvil.server.call('get_margin', user_selected)  # Load position data      
-    anvil.server.call('get_equity', asset_selected, user_selected)  # Load position data  
+    #user_selected = self.get_user()
+    #asset_selected = self.get_asset()      
+    #expiration_leg1 = '2024-03-29' #self.get_expiration_date_leg1()
+    asset_selected = ['SOLUSD','MATICUSD','TRXUSD']
+    #symbols = ['BTCUSD','ETHUSD','SOLUSD','DOGEUSD', 'XRPUSD','KASUSD','LTCUSD','MATICUSD','LINKUSD','TRXUSD','BCHUSD','FILUSD']    
+    expiration_dates = ['2024-03-15','2024-03-22']
+    type_leg1 = 'call' #self.get_type_leg1()
+    # Display mispriced options
+    self.rt_positions.content = anvil.server.call('get_mispriced_options', asset_selected, expiration_dates, type_leg1)  # Plot structure curve
+
     
 
   def button_1_click(self, **event_args):

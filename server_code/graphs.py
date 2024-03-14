@@ -73,4 +73,37 @@ def update_structure_chart(asset, expiration_date, type):
   return fig.to_json() 
 
 
+@anvil.server.callable
+def get_mispriced_single_option(asset, expiration_date, type):  
+  expiration = expiration_date + "T08:00:00"
+  print(f'Asset: {asset}, Expiration: {expiration}, Type: {type}')
+  # ----------- Query Option Chain -------------------------
+  df_oc = coincall.get_option_chain_instrument(asset, expiration, type)
+  # filter data
+  high_bid_price = (df_oc['bid'] > df_oc['markPrice']) & (df_oc['bidSize'] > 0.0)
+  low_ask_price = (df_oc['ask'] < df_oc['markPrice']) & (df_oc['askSize'] > 0.0)
+  df_imbalance_add = df_oc.loc[high_bid_price | low_ask_price]
+  df_imbalance_add = df_imbalance_add.sort_values(by='strike', ascending=True)
+  #print('Mispriced Options',df_imbalance_add)
+  df_imbalance_add['askIvPct'] = df_imbalance_add['askIv'] * 100
+  df_imbalance_add['markIvPct'] = df_imbalance_add['markIv'] * 100
+  df_imbalance_add['bidIvPct'] = df_imbalance_add['bidIv'] * 100  
+  df_imbalance = df_imbalance_add[['symbol', 'bidIvPct','bidSize','markIvPct','askIvPct','bidSize','bid','ask']].copy()
+  #print('Mispriced Options (simple)',df_imbalance)
+  return df_imbalance #.to_markdown()  
 
+
+@anvil.server.callable
+def get_mispriced_options(assets, expiration_dates, type):  
+  # Create empty DF's
+  df_imbalances = coincall.create_df()
+  for asset in assets:
+    for expiration_date in expiration_dates:
+      #expiration = expiration_date + "T08:00:00"
+      try:
+        df_add = get_mispriced_single_option(asset, expiration_date, type)
+        df_imbalances = pd.concat([df_imbalances, df_add], ignore_index=True)
+      except:
+        print('No data for: ', expiration_date)
+        
+  return df_imbalances.to_markdown() 

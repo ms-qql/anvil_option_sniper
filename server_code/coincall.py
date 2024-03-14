@@ -42,8 +42,8 @@ def get_option_chain_instrument(symbol = "BTCUSD", expiration = "2024-03-29T09:0
     instrument = instrument.lower()
     df_opt_chain = get_option_chain(symbol, expiration)
     substring = 11 if instrument == 'call' else 10 # identify length of substring to be deleted for call and put
-    print(df_opt_chain.head())
-    df_oc_call = df_opt_chain[['strike',instrument+'Option.symbol', instrument+'Option.lastPrice',instrument+'Option.ask', instrument+'Option.askIv', instrument+'Option.askSize', instrument+'Option.bid', instrument+'Option.bidIv', instrument+'Option.bidSize', instrument+'Option.markPrice', instrument+'Option.volume', instrument+'Option.openInterest', instrument+'Option.delta',instrument+'Option.underlyingPrice',instrument+'Option.userPosition']]
+    print(df_opt_chain.columns)
+    df_oc_call = df_opt_chain[['strike',instrument+'Option.symbol', instrument+'Option.lastPrice',instrument+'Option.ask', instrument+'Option.askIv', instrument+'Option.askSize', instrument+'Option.bid', instrument+'Option.bidIv', instrument+'Option.bidSize', instrument+'Option.markPrice', instrument+'Option.markIv', instrument+'Option.volume', instrument+'Option.openInterest', instrument+'Option.delta',instrument+'Option.underlyingPrice',instrument+'Option.userPosition']]
     df_oc_call.columns = [col[substring:] if col.startswith(instrument+'Option.') else col for col in df_oc_call.columns] # remove call prefix in column names
     return df_oc_call
     
@@ -72,6 +72,6 @@ def get_option_instruments(symbol = "BTCUSD", expiration = "2024-03-22T09:00:00"
 
 ## Create emptry df
 def create_df():
-    col_names =  ['strike', 'symbol', 'lastPrice', 'ask', 'askIv', 'askSize', 'bid', 'bidIv', 'bidSize', 'markPrice', 'volume', 'openInterest', 'delta', 'underlyingPrice', 'userPosition'] 
+    col_names =  ['symbol', 'bidIvPct','bidSize','markIvPct','askIvPct','bidSize','bid','ask'] #['strike', 'symbol', 'lastPrice', 'ask', 'askIv', 'askSize', 'bid', 'bidIv', 'bidSize', 'markPrice', 'volume', 'openInterest', 'delta', 'underlyingPrice', 'userPosition'] 
     df  = pd.DataFrame(columns = col_names)
     return df
