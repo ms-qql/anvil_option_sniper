@@ -254,10 +254,10 @@ class Homepage(HomepageTemplate):
     # Read input
     #user_selected = self.get_user()
     #asset_selected = self.get_asset()      
-    expiration_leg1 = self.get_expiration_date_leg1()
+    #expiration_leg1 = self.get_expiration_date_leg1()
     #asset_selected = ['SOLUSD','MATICUSD','TRXUSD']
-    asset_selected = ['BTCUSD','ETHUSD','SOLUSD'] #,'DOGEUSD', 'XRPUSD','KASUSD','LTCUSD','MATICUSD','LINKUSD','TRXUSD','BCHUSD','FILUSD']    
-    expiration_dates = ['2024-03-19','2024-03-20']
+    asset_selected = ['BTCUSD','ETHUSD'] #,'SOLUSD','DOGEUSD', 'XRPUSD','KASUSD','LTCUSD','MATICUSD','LINKUSD','TRXUSD','BCHUSD','FILUSD']    
+    expiration_dates = ['2024-03-19','2024-03-20','2024-03-20']
     type_leg1 = 'put' #self.get_type_leg1()
     # Display mispriced options
     self.rt_positions.content = anvil.server.call('get_mispriced_options', asset_selected, expiration_dates, type_leg1)  # Plot structure curve

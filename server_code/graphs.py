@@ -75,21 +75,38 @@ def update_structure_chart(asset, expiration_date, type):
 
 @anvil.server.callable
 def get_mispriced_single_option(asset, expiration_date, type):  
+  min_spread = 2.0
+  max_bid_ask_spread = 20
   expiration = expiration_date + "T08:00:00"
   print(f'Asset: {asset}, Expiration: {expiration}, Type: {type}')
   # ----------- Query Option Chain -------------------------
   df_oc = coincall.get_option_chain_instrument(asset, expiration, type)
-  # filter data
-  high_bid_price = (df_oc['bid'] > df_oc['markPrice']) & (df_oc['bidSize'] > 0.0)
-  low_ask_price = (df_oc['ask'] < df_oc['markPrice']) & (df_oc['askSize'] > 0.0)
-  df_imbalance_add = df_oc.loc[high_bid_price | low_ask_price]
-  df_imbalance_add = df_imbalance_add.sort_values(by='strike', ascending=True)
+  df_oc = df_oc.sort_values(by='strike', ascending=True)
   #print('Mispriced Options',df_imbalance_add)
-  df_imbalance_add['askIvPct'] = df_imbalance_add['askIv'] * 100
-  df_imbalance_add['markIvPct'] = df_imbalance_add['markIv'] * 100
-  df_imbalance_add['bidIvPct'] = df_imbalance_add['bidIv'] * 100  
-  df_imbalance = df_imbalance_add[['symbol', 'bidIvPct','bidSize','markIvPct','askIvPct','bidSize','bid','ask']].copy()
-  #print('Mispriced Options (simple)',df_imbalance)
+  #df_imbalance_add['askIvPct'] = df_imbalance_add['askIv'] * 100
+  #df_imbalance_add['markIvPct'] = df_imbalance_add['markIv'] * 100
+  #df_imbalance_add['bidIvPct'] = df_imbalance_add['bidIv'] * 100  
+
+  # Calc spreads
+  spread_ask_abs = (df_oc['markPrice'] - df_oc['ask'])
+  df_oc['spread_ask'] = spread_ask_abs.divide(df_oc['markPrice'], fill_value=0) * 100
+  df_oc.loc[df_oc['spread_ask'] < 0.0, 'spread_ask'] = 0.0 # Change neg. values to 0
+  
+  spread_bid_abs = (df_oc['bid'] - df_oc['markPrice'])
+  df_oc['spread_bid'] = spread_bid_abs.divide(df_oc['markPrice'], fill_value=0) * 100
+  df_oc.loc[df_oc['spread_bid'] < 0.0, 'spread_bid'] = 0.0 # Change neg. values to 0  
+  
+  spread_bid_ask_abs = (df_oc['ask'] - df_oc['bid'])
+  df_oc['spread_bid_ask'] = spread_bid_ask_abs.divide(df_oc['markPrice'], fill_value=0) * 100  
+  
+  # filter data
+  high_bid_price = (df_oc['bid'] > df_oc['markPrice']) & (df_oc['bidSize'] > 0.0) & (df_oc['spread_bid'] > min_spread) & (df_oc['spread_bid_ask'] < max_bid_ask_spread)
+  low_ask_price = (df_oc['ask'] < df_oc['markPrice']) & (df_oc['askSize'] > 0.0) & (df_oc['spread_ask'] > min_spread) & (df_oc['spread_bid_ask'] < max_bid_ask_spread)
+  df_imbalance_add = df_oc.loc[high_bid_price | low_ask_price]
+  
+  df_imbalance = df_imbalance_add[['symbol', 'bid','markPrice','ask','spread_bid','spread_ask','spread_bid_ask','bidSize','askSize']].copy()  
+  #df_imbalance = df_imbalance_add[['symbol', 'bidIvPct','bidSize','markIvPct','askIvPct','bidSize','bid','ask','spread_bid','spread_ask']].copy()
+
   return df_imbalance #.to_markdown()  
 
 

@@ -72,6 +72,7 @@ def get_option_instruments(symbol = "BTCUSD", expiration = "2024-03-22T09:00:00"
 
 ## Create emptry df
 def create_df():
-    col_names =  ['symbol', 'bidIvPct','bidSize','markIvPct','askIvPct','bidSize','bid','ask'] #['strike', 'symbol', 'lastPrice', 'ask', 'askIv', 'askSize', 'bid', 'bidIv', 'bidSize', 'markPrice', 'volume', 'openInterest', 'delta', 'underlyingPrice', 'userPosition'] 
+    col_names =  ['symbol', 'bid','markPrice','ask','spread_bid','spread_ask','spread_bid_ask','bidSize','askSize']
+    #col_names =  ['symbol', 'bidIvPct','bidSize','markIvPct','askIvPct','bidSize','bid','ask','spread_bid','spread_ask'] #['strike', 'symbol', 'lastPrice', 'ask', 'askIv', 'askSize', 'bid', 'bidIv', 'bidSize', 'markPrice', 'volume', 'openInterest', 'delta', 'underlyingPrice', 'userPosition'] 
     df  = pd.DataFrame(columns = col_names)
     return df
