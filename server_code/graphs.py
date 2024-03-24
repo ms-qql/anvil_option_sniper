@@ -100,8 +100,8 @@ def get_mispriced_single_option(asset, expiration_date, type):
   df_oc['spread_bid_ask'] = spread_bid_ask_abs.divide(df_oc['markPrice'], fill_value=0) * 100  
   
   # filter data
-  high_bid_price = (df_oc['bid'] > df_oc['markPrice']) & (df_oc['bidSize'] > 0.0) & (df_oc['spread_bid'] > min_spread) & (df_oc['spread_bid_ask'] < max_bid_ask_spread)
-  low_ask_price = (df_oc['ask'] < df_oc['markPrice']) & (df_oc['askSize'] > 0.0) & (df_oc['spread_ask'] > min_spread) & (df_oc['spread_bid_ask'] < max_bid_ask_spread)
+  high_bid_price = (df_oc['bid'] > df_oc['markPrice']) & (df_oc['bidSize'] > 0.0) & (df_oc['spread_bid'] > min_spread) #& (df_oc['spread_bid_ask'] < max_bid_ask_spread)
+  low_ask_price = (df_oc['ask'] < df_oc['markPrice']) & (df_oc['askSize'] > 0.0) & (df_oc['spread_ask'] > min_spread) #& (df_oc['spread_bid_ask'] < max_bid_ask_spread)
   df_imbalance_add = df_oc.loc[high_bid_price | low_ask_price]
   
   df_imbalance = df_imbalance_add[['symbol', 'bid','markPrice','ask','spread_bid','spread_ask','spread_bid_ask','bidSize','askSize']].copy()  

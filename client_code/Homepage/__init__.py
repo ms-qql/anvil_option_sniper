@@ -24,7 +24,7 @@ strategy_list_1l = ['Long_Call','Short_Call','Long_Put','Short_Put']
 strategy_list_2l = ['Bull_Call_Spread','Bull_Put_Spread','Long_Risk_Reversal','Long_Straddle','Long_Strangle','Short_Straddle','Short_Strangle','Short_Risk_Reversal','Bear_Call_Spread','Bear_Put_Spread','Call_Ratio_Spread','Put_Ratio_Spread','Call_Ratio_Backspread','Put_Ratio_Backspread','Long_Calendar_Ratio','Short_Calendar_Ratio','Calendar_Call_Spread','Calendar_Put_Spread']
 strategy_list_3l = ['Long_Call_Ladder','Long_Put_Ladder','Short_Call_Ladder','Short_Put_Ladder', 'Long_Call_Butterfly','Long_Put_Butterfly','Short_Call_Butterfly','Short_Put_Butterfly' ]
 strategy_list_4l = ['Long_Call_Condor','Long_Put_Condor','Short_Call_Condor','Short_Put_Condor']
-expiration_list = ['19MAR24','20MAR24','22MAR24','29MAR24'] #,'15SEP23','22SEP23','29SEP23','6OCT23','13OCT23','20OCT23','27OCT23','3NOV23','10NOV23','17NOV23','24NOV23','1DEC23','8DEC23','15DEC23','22DEC23','29DEC23','29MAR24','28JUN24']
+expiration_list = ['29MAR24','5APR24','12APR24'] #,'15SEP23','22SEP23','29SEP23','6OCT23','13OCT23','20OCT23','27OCT23','3NOV23','10NOV23','17NOV23','24NOV23','1DEC23','8DEC23','15DEC23','22DEC23','29DEC23','29MAR24','28JUN24']
 direction_list = ['Long','Short']
 type_list = ['C','P']
 
@@ -257,7 +257,7 @@ class Homepage(HomepageTemplate):
     #expiration_leg1 = self.get_expiration_date_leg1()
     #asset_selected = ['SOLUSD','MATICUSD','TRXUSD']
     asset_selected = ['BTCUSD','ETHUSD'] #,'SOLUSD','DOGEUSD', 'XRPUSD','KASUSD','LTCUSD','MATICUSD','LINKUSD','TRXUSD','BCHUSD','FILUSD']    
-    expiration_dates = ['2024-03-19','2024-03-20','2024-03-20']
+    expiration_dates = ['2024-03-25','2024-03-26','2024-03-29']
     type_leg1 = 'put' #self.get_type_leg1()
     # Display mispriced options
     self.rt_positions.content = anvil.server.call('get_mispriced_options', asset_selected, expiration_dates, type_leg1)  # Plot structure curve
