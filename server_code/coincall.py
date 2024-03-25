@@ -90,9 +90,7 @@ def get_option_dates(symbol = "BTCUSD", instrument = 'call', last_date = '2024-0
     df_instruments.loc[df_instruments['option_date'].str[-1:] == '-', 'option_date'] = df_instruments['option_date'].str.slice(0, -1) # remove last '-' if there (for dates before 10th of month)
     df_instruments['option_date'] = pd.to_datetime(df_instruments['option_date'])
     df_instruments['option_date_new'] = df_instruments['option_date'].dt.strftime('%Y-%m-%d')
-    date_list = list(set(df_instruments['option_date']))
-    #date_list_dt = pd.to_datetime(date_list)
-    #date_list = date_list_dt.strftime('%Y-%m-%d')
+    date_list = list(set(df_instruments['option_date_new']))
     print('Dates: ', date_list)
     return date_list
 
