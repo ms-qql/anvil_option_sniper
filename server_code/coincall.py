@@ -91,7 +91,7 @@ def get_option_dates(symbol = "BTCUSD", instrument = 'call', last_date = '2024-0
     df_instruments['option_date'] = pd.to_datetime(df_instruments['option_date'])
     df_instruments['option_date_new'] = df_instruments['option_date'].dt.strftime('%Y-%m-%d')
     date_list = list(set(df_instruments['option_date_new']))
-    print('Dates: ', date_list)
+    #print('Dates: ', date_list)
     return date_list
 
 ## Create emptry df

@@ -38,8 +38,10 @@ class Homepage(HomepageTemplate):
     self.user_drop_down.items = enhanced_user_list       
     self.order_type_drop_down.items = order_type_list  
     self.strategy_drop_down.items = strategy_list_1l
-    
-    self.expiration_date_drop_down_leg_1.items = expiration_list
+
+    expiration_list = self.get_expiration_dates() # Load expiration dates for standard time period
+    expiration_list_option = self.convert_date_list_to_option_format(expiration_list) # Convert list into option format
+    self.expiration_date_drop_down_leg_1.items = expiration_list_option
     self.type_drop_down_leg1.items = type_list
     self.direction_drop_down_leg1.items = direction_list    
 
@@ -71,6 +73,13 @@ class Homepage(HomepageTemplate):
     date_world = year + '-' + month_str + '-' + day_str
     print('Chosen date: ', date_world)
     return date_world
+
+  def convert_date_list_to_option_format(self, expiration_list):
+    # Convert list into option format
+    expiration_list_option = (datetime.strptime(i, "%Y-%m-%d") for i in expiration_list)
+    expiration_list_option = (datetime.strftime(i, "%d%b%y").upper() for i in expiration_list_option)
+    expiration_list_option = [x.lstrip('0') for x in expiration_list_option] # remove leading 0 (if any)
+    return expiration_list_option
 
 
   def get_user(self):
@@ -113,7 +122,15 @@ class Homepage(HomepageTemplate):
       order_type_selected = self.order_type_drop_down.selected_value
     return order_type_selected     
  
-
+       
+  def get_expiration_dates(self, time_period = 14):
+    """This method loads the expiration dates for Bitcoin in a given time perdio starting today"""
+  
+    last_date_dt = date.today() + timedelta(time_period)
+    last_date = last_date_dt.strftime('%Y-%m-%d') #'2024-03-30'    
+    #print("Last date is: ", last_date) 
+    expiration_dates = anvil.server.call('get_option_dates', 'BTCUSD', 'call', last_date)
+    return expiration_dates
             
   def get_expiration_date_leg1(self):
     # Initial values for drop-down menu
@@ -245,8 +262,8 @@ class Homepage(HomepageTemplate):
       self.order_label.visible = True 
       self.rt_orders.visible = True  
       self.rt_orders.content = anvil.server.call('get_open_orders', asset_selected, user_selected)  # Load Orders   
-       
 
+    
   def get_positions_button_click(self, **event_args):
     """This method is called when the button is clicked"""
     self.rt_positions.visible = True
@@ -256,12 +273,9 @@ class Homepage(HomepageTemplate):
     #asset_selected = self.get_asset()      
     #expiration_leg1 = self.get_expiration_date_leg1()
     #asset_selected = ['SOLUSD','MATICUSD','TRXUSD']
-    time_period = 30
-    last_date_dt = date.today() + timedelta(time_period)
-    last_date = last_date_dt.strftime('%Y-%m-%m') #'2024-03-30'    
-    print("Last date is: ", last_date)
+
     asset_selected = ['BTCUSD','ETHUSD'] #,'SOLUSD','DOGEUSD', 'XRPUSD','KASUSD','LTCUSD','MATICUSD','LINKUSD','TRXUSD','BCHUSD','FILUSD']    
-    expiration_dates = anvil.server.call('get_option_dates', 'BTCUSD', 'call', last_date)
+    expiration_dates = self.get_expiration_dates() #anvil.server.call('get_option_dates', 'BTCUSD', 'call', last_date)
     #expiration_dates = ['2024-03-26','2024-03-27','2024-03-29']
     type_leg1 = 'put' #self.get_type_leg1()
     # Display mispriced options
