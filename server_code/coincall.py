@@ -1,3 +1,6 @@
+import anvil.server
+import anvil.media
+
 import pandas as pd
 import numpy as np
 import json
@@ -69,6 +72,29 @@ def get_option_instruments(symbol = "BTCUSD", expiration = "2024-03-22T09:00:00"
     df_instruments = df_instruments.loc[expiration_selected & type_selected]
     #display('Instruments: ', df_instruments)
     return df_instruments
+
+## Get Option Dates
+@anvil.server.callable
+def get_option_dates(symbol = "BTCUSD", instrument = 'call', last_date = '2024-06-30'):
+    symbol_short = symbol[:-3] # remove last 3 letters USD
+    expiration = last_date + 'T09:00:00'
+    expiration_unix = iso_to_unix(expiration) * 1000
+    instruments = optionApi.get_instruments(base = symbol_short)
+    instrument_type = 'C' if instrument.lower() == 'call' else 'P'
+    df_instruments = pd.json_normalize(instruments['data'])
+    expiration_selected = (df_instruments['expirationTimestamp'] <= expiration_unix) # filter selected dates
+    type_selected = (df_instruments['symbolName'].str[-1:] == instrument_type) # filter selected instrument type
+    df_instruments = df_instruments.loc[expiration_selected & type_selected]
+    df_instruments = df_instruments.sort_values(by='expirationTimestamp', ascending=True) 
+    df_instruments['option_date'] = df_instruments['symbolName'].str.replace(symbol, '').str.slice(1, 8) # remove symbol and keep date
+    df_instruments.loc[df_instruments['option_date'].str[-1:] == '-', 'option_date'] = df_instruments['option_date'].str.slice(0, -1) # remove last '-' if there (for dates before 10th of month)
+    df_instruments['option_date'] = pd.to_datetime(df_instruments['option_date'])
+    df_instruments['option_date_new'] = df_instruments['option_date'].dt.strftime('%Y-%m-%d')
+    date_list = list(set(df_instruments['option_date']))
+    #date_list_dt = pd.to_datetime(date_list)
+    #date_list = date_list_dt.strftime('%Y-%m-%d')
+    print('Dates: ', date_list)
+    return date_list
 
 ## Create emptry df
 def create_df():
