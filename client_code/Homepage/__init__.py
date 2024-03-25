@@ -256,7 +256,10 @@ class Homepage(HomepageTemplate):
     #asset_selected = self.get_asset()      
     #expiration_leg1 = self.get_expiration_date_leg1()
     #asset_selected = ['SOLUSD','MATICUSD','TRXUSD']
-    last_date = '2024-03-30'
+    time_period = 30
+    last_date_dt = date.today() + timedelta(time_period)
+    last_date = last_date_dt.strftime('%Y-%m-%m') #'2024-03-30'    
+    print("Last date is: ", last_date)
     asset_selected = ['BTCUSD','ETHUSD'] #,'SOLUSD','DOGEUSD', 'XRPUSD','KASUSD','LTCUSD','MATICUSD','LINKUSD','TRXUSD','BCHUSD','FILUSD']    
     expiration_dates = anvil.server.call('get_option_dates', 'BTCUSD', 'call', last_date)
     #expiration_dates = ['2024-03-26','2024-03-27','2024-03-29']
